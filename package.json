@@ -64,7 +64,7 @@
     "playwright": "^1.62.1",
     "react-server-dom-webpack": "^19.2.8",
     "tailwindcss": "^4.3.3",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vinext": "^0.0.45",
     "vite": "^8.2.1",
     "wrangler": "^4.120.1"
