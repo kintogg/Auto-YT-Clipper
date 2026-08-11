@@ -1,0 +1,1 @@
+ALTER TABLE `analysis_jobs` ADD `usage_json` text;

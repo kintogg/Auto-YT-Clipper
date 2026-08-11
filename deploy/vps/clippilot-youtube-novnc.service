@@ -1,0 +1,10 @@
+[Unit]
+Description=Temporary localhost-only noVNC for ClipPilot YouTube sign-in
+After=clippilot-youtube-vnc.service
+Requires=clippilot-youtube-vnc.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/websockify --web=/usr/share/novnc 127.0.0.1:6080 127.0.0.1:5900
+Restart=on-failure
+

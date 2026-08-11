@@ -1,0 +1,20 @@
+[Unit]
+Description=ClipPilot automatic render and YouTube upload worker
+After=network-online.target clippilot-app.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=clippilot
+Group=clippilot
+WorkingDirectory=/opt/clippilot/app
+EnvironmentFile=/etc/clippilot/clippilot.env
+Environment=HOME=/opt/clippilot
+ExecStart=/usr/bin/node services/render-worker/server.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

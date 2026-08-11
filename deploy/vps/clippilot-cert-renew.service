@@ -1,0 +1,6 @@
+[Unit]
+Description=Renew ClipPilot HTTPS certificate
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/certbot renew --quiet --deploy-hook "systemctl reload nginx"

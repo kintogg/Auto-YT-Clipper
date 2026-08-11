@@ -1,0 +1,13 @@
+[Unit]
+Description=Temporary ClipPilot YouTube sign-in browser
+After=clippilot-youtube-display.service network-online.target
+Requires=clippilot-youtube-display.service
+
+[Service]
+Type=simple
+User=clippilot
+Group=clippilot
+Environment=HOME=/opt/clippilot
+Environment=DISPLAY=:99
+ExecStart=/opt/clippilot/bin/clippilot-chrome --no-sandbox --disable-dev-shm-usage --no-first-run --no-default-browser-check --user-data-dir=/var/lib/clippilot/youtube-upload-profile --window-size=1440,1000 https://studio.youtube.com/?approve_browser_access=true
+Restart=on-failure

@@ -1,0 +1,21 @@
+[Unit]
+Description=ClipPilot selected-channel upload monitor
+After=network-online.target clippilot-app.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=clippilot
+Group=clippilot
+WorkingDirectory=/opt/clippilot/app
+EnvironmentFile=/etc/clippilot/clippilot.env
+Environment=HOME=/opt/clippilot
+ExecStartPre=/usr/bin/curl --retry 30 --retry-delay 1 --retry-connrefused --fail --silent --show-error --output /dev/null http://127.0.0.1:3000/
+ExecStart=/usr/bin/node services/watchlist/server.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
