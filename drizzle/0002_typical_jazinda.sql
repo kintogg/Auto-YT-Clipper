@@ -1,0 +1,1 @@
+ALTER TABLE `app_settings` ADD `ai_mode` text DEFAULT 'lite' NOT NULL;

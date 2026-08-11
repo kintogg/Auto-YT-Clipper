@@ -1,0 +1,9 @@
+[Unit]
+Description=Temporary private VNC bridge for ClipPilot YouTube sign-in
+After=clippilot-youtube-display.service clippilot-youtube-browser.service
+Requires=clippilot-youtube-display.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/x11vnc -display :99 -noshm -localhost -rfbport 5900 -forever -shared -rfbauth /etc/clippilot/youtube-vnc.pass
+Restart=on-failure

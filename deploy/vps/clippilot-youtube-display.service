@@ -1,0 +1,12 @@
+[Unit]
+Description=Temporary ClipPilot YouTube sign-in display
+After=network-online.target
+
+[Service]
+Type=simple
+User=clippilot
+Group=clippilot
+Environment=HOME=/opt/clippilot
+ExecStart=/usr/bin/Xvfb :99 -screen 0 1440x1000x24 -nolisten tcp
+Restart=on-failure
+

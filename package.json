@@ -1,0 +1,73 @@
+{
+  "name": "clippilot-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kintogg/Auto-YT-Clipper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kintogg/Auto-YT-Clipper/issues"
+  },
+  "homepage": "https://github.com/kintogg/Auto-YT-Clipper#readme",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vinext dev",
+    "build": "vinext build",
+    "start": "npm run preview",
+    "preview": "npm run build && vite preview",
+    "serve:vps": "vite preview --host 127.0.0.1 --port 3000",
+    "test": "npm run build && node --test tests/rendered-html.test.mjs tests/render-script.test.mjs tests/render-worker.test.mjs tests/downloader-service.test.mjs tests/youtube-uploader.test.mjs tests/trend-autopilot.test.mjs tests/codex-provider.test.mjs tests/watchlist-service.test.mjs",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern .clippilot-youtube-profile",
+    "db:generate": "drizzle-kit generate",
+    "env:configure": "node scripts/configure-local-env.mjs",
+    "auth:hash-password": "node scripts/hash-admin-password.mjs",
+    "render:clips": "node --env-file-if-exists=.env --env-file-if-exists=.dev.vars scripts/render-clips.mjs",
+    "renderer:serve": "node --env-file-if-exists=.env --env-file-if-exists=.dev.vars services/render-worker/server.mjs",
+    "renderer:check": "node --env-file-if-exists=.env --env-file-if-exists=.dev.vars services/render-worker/server.mjs --check",
+    "watchlist:serve": "node --env-file-if-exists=.env --env-file-if-exists=.dev.vars services/watchlist/server.mjs",
+    "watchlist:check": "node --env-file-if-exists=.env --env-file-if-exists=.dev.vars services/watchlist/server.mjs --check",
+    "downloader:serve": "node --env-file-if-exists=.env --env-file-if-exists=.dev.vars services/downloader/server.mjs",
+    "downloader:check": "node --env-file-if-exists=.env --env-file-if-exists=.dev.vars services/downloader/server.mjs --check",
+    "youtube:upload": "node services/youtube-uploader/cli.mjs",
+    "youtube:check": "playwright --version",
+    "youtube:export-session": "node scripts/export-youtube-session.mjs",
+    "autopilot:serve": "node --env-file-if-exists=.env --env-file-if-exists=.dev.vars services/trend-autopilot/server.mjs",
+    "autopilot:once": "node --env-file-if-exists=.env --env-file-if-exists=.dev.vars services/trend-autopilot/server.mjs --once",
+    "autopilot:check": "node --env-file-if-exists=.env --env-file-if-exists=.dev.vars services/trend-autopilot/server.mjs --check",
+    "codex:login": "codex login",
+    "codex:check": "node --env-file-if-exists=.env --env-file-if-exists=.dev.vars services/codex-provider/server.mjs --check",
+    "codex:measure": "node --env-file-if-exists=.env --env-file-if-exists=.dev.vars scripts/measure-codex-usage.mjs",
+    "codex:serve": "node --env-file-if-exists=.env --env-file-if-exists=.dev.vars services/codex-provider/server.mjs"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.2",
+    "next": "^16.3.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.51.2",
+    "@openai/codex": "^0.147.0",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "22.19.19",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.0.5",
+    "@vitejs/plugin-rsc": "^0.5.34",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "^16.3.0",
+    "playwright": "^1.62.1",
+    "react-server-dom-webpack": "^19.2.8",
+    "tailwindcss": "^4.3.3",
+    "typescript": "5.9.3",
+    "vinext": "^0.0.45",
+    "vite": "^8.2.1",
+    "wrangler": "^4.120.1"
+  },
+  "type": "module"
+}
